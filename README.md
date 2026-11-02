@@ -2,7 +2,7 @@
 
 Western Canadian (Alberta, British Columbia, Saskatchewan) oil and gas intelligence from [frac.fyi](https://frac.fyi): wells, frac completions, production and decline curves, licence transfers and Crown land.
 
-The plugin connects the frac.fyi MCP server (`https://mcp.frac.fyi/mcp`) and adds skills that turn its tools into analyst workflows.
+The plugin adds skills that turn the frac.fyi MCP server's tools (`https://mcp.frac.fyi/mcp`) into analyst workflows. In Claude Code it connects the server too; on claude.ai, add the server as a connector (below).
 
 ## Install (Claude Code)
 
@@ -10,6 +10,18 @@ The plugin connects the frac.fyi MCP server (`https://mcp.frac.fyi/mcp`) and add
 /plugin marketplace add hsaripalli/fracfyi_claude_plugin
 /plugin install fracfyi@fracfyi
 ```
+
+The first time, run `/mcp`, pick `plugin:fracfyi:fracfyi` and sign in to frac.fyi.
+
+## claude.ai, Claude Desktop and Cowork: add the connector
+
+The plugin brings its skills, but not the MCP server they call. Without it, a skill like `well-report` has no tools to run and Claude will say frac.fyi isn't connected. Add the server once:
+
+1. Settings → Connectors → **Add custom connector**.
+2. Name `frac.fyi`, URL `https://mcp.frac.fyi/mcp`.
+3. Click **Connect** and sign in to frac.fyi.
+
+Then start a new chat. The frac.fyi tools appear alongside the skills.
 
 ## Skills
 
