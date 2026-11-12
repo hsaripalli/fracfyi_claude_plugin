@@ -1,6 +1,6 @@
 {
   "name": "fracfyi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Western Canadian (Alberta, BC, Saskatchewan) oil and gas intelligence from frac.fyi: wells, frac completions, production, decline curves, licence transfers and Crown land.",
   "author": {
     "name": "frac.fyi",

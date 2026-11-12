@@ -15,7 +15,7 @@ The first time, run `/mcp`, pick `plugin:fracfyi:fracfyi` and sign in to frac.fy
 
 ## claude.ai, Claude Desktop and Cowork: add the connector
 
-The plugin brings its skills, but not the MCP server they call. Without it, a skill like `well-report` has no tools to run and Claude will say frac.fyi isn't connected. Add the server once:
+The plugin brings its skills, but not the MCP server they call. Without it, a skill like `well` has no tools to run and Claude will say frac.fyi isn't connected. Add the server once:
 
 1. Settings → Connectors → **Add custom connector**.
 2. Name `frac.fyi`, URL `https://mcp.frac.fyi/mcp`.
@@ -27,13 +27,13 @@ Then start a new chat. The frac.fyi tools appear alongside the skills.
 
 | Area | Skills |
 |---|---|
-| Wells | identify-entity, well-report, well-search, well-comparison, map-it |
-| Pads and offsets | pad-analysis, offset-benchmarking, area-scout, well-spacing |
-| Production | decline-curve-analysis, type-curve, production-reconciliation |
-| Completions | completion-design, planned-completion, proppant-logistics, completion-trends, cycle-times, frac-market-share, frac-supply-chain |
-| Market | market-pulse, play-profile, company-profile, company-research, licence-transfers |
+| Wells | identify-entity, well, well-search, well-comparison, map-it |
+| Pads and offsets | pad, offset-benchmarking, area-scout, well-spacing |
+| Production | dca, typecurve, production-reconciliation |
+| Completions | completion-design, frac-design, planned-completion, proppant-logistics, completion-trends, cycle-times, frac-market-share, frac-supply-chain |
+| Market | market-pulse, operator, company-research, licence-transfers |
 | Crown land | crown-land-sales, upcoming-land-sales, township-land, land-position, land-buyers, lease-lookup, expiring-leases |
-| Power users | custom-sql |
+| Power users | verified-queries, custom-sql |
 
 ## Example prompts
 
