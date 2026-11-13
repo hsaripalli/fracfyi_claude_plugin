@@ -38,4 +38,5 @@ One or two bullets on the P10-P90 range and what drives it.
 - Quote numbers exactly as given, with units. Gas is e3m3/d; oil is oil plus condensate in m3/d.
 - One fluid per curve; never mix gas and oil wells on one curve.
 - The x-axis is months on production (full producing months only), not calendar time.
+- Decide the parameters, call `get_formation_type_curve` once, and write the answer from it. No code, no files, no charts unless the user explicitly asked for one; no exploratory calls (`list_verified_queries`, `get_database_schema`, `run_sql`) when the call is given here; never re-fetch data already in this conversation.
 - Peer counts fall at later months. Show the count and stop where it drops below `min_wells`; raise `min_wells` if the tail is noisy and say which months were cut.

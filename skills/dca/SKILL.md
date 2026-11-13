@@ -11,7 +11,7 @@ description: Runs and explains Arps decline curve analysis (P10/P50/P90 EUR, rem
 2. If it fails because there is too little history (`too_short`, fewer than 6 full producing months), say so in one plain sentence, then follow the `typecurve` skill for the same licence and use that answer's format instead.
 3. For any other error, reply in one or two sentences with the error. If the result says the fit can be adjusted, tell the user they can pick a different start month (`decline_start`, for example after a refrac or long shut-in), fluid or economic limit, and offer to rerun.
 4. If fit confidence is low or there are warnings, look at `get_production_history(licence)` for shut-ins, workovers or step changes, and name what you find.
-5. Build a chart only if the user asks for one: history, fit and the P10/P50/P90 forecast on one time axis.
+5. Build the chart without asking: load `report-artifact` and write one `<licence>-dca.html` from its template (a `line` chart on a log rate axis with the P50 forecast and the P10 and P90 as dashed series, plus the monthly rates and the fit when the result includes them). Take every value from the `run_dca` result; do not refit or recompute. Skip the chart only when the user says they do not want one.
 
 ## Key figures
 
@@ -28,9 +28,12 @@ One or two bullets on fit quality: months fitted, R2, the P10-P90 spread, and an
 ### Next
 One bullet: the most useful next step (for example compare with the formation type curve using the `typecurve` skill with this licence).
 
+Then one line with the path of the chart file.
+
 ## Rules
 
 - The method is an Arps hyperbolic fit on producing-day rates with a 6%/yr terminal decline and a bootstrap P10/P50/P90. State it once.
 - The same well gives the same answer. Do not rerun hoping for a different result.
+- Answer from one `run_dca` call (plus `get_production_history` only when step 4 applies). No code and no files other than the step 5 chart; no exploratory calls when the skill names the call; never re-fetch data already in this conversation.
 - Do not recompute the forecast or restate more of it than the table above.
 - This is a statistical fit on public data, not a booked reserve. Say so if the user is treating it as one.
