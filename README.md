@@ -34,7 +34,7 @@ Then start a new chat. The frac.fyi tools appear alongside the skills.
 | Market | market-pulse, operator, company-research, licence-transfers |
 | Crown land | crown-land-sales, upcoming-land-sales, township-land, land-position, land-buyers, lease-lookup, expiring-leases |
 | Power users | verified-queries, custom-sql |
-| Charts and reports | report-artifact, plot-theme, ui-ux-design |
+| Charts and reports | charts, report-artifact, plot-theme, ui-ux-design |
 
 ## Example prompts
 
