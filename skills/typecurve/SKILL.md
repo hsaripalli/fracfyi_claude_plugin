@@ -5,12 +5,13 @@ description: Builds type curves for a formation, field, operator, township area 
 
 # Type curve
 
-There are two answers. Pick one from the question:
+There are three answers. Pick one from the question, and when it does not say which ("type curve by vintage" can mean the second or third), ask:
 
-- **Rate type curve** (the default): P10/P50/P90 rate per producing day against months on production, from `get_formation_type_curve`.
+- **Rate type curve** (for a plain "type curve"): P10/P50/P90 rate per producing day against months on production, from `get_formation_type_curve`.
+- **Rate type curves per vintage**: the user wants P10/P50/P90 curves compared across vintages, or a type curve in BOE. Answer with `execute_verified_query('vintage_type_curves', {fluid, operator?, formation?, field?, start_year?, band_years?})`, one curve per band of first-production years, on the same rules as `get_formation_type_curve`; add `vintage_ip_summary` (same filters) for IP90 and 12-month cumulative BOE by vintage. Draw the P50 per vintage with `render_echart` (lines, months on production on x).
 - **By vintage**: the user says "by vintage", "by year", "vintage bands", "stacked", or "each band is the wells that started producing in those years". Answer with `get_production_by_vintage`: the group's production over calendar time, stacked in bands of wells by the year they first produced.
 
-Both tools are Alberta only. For BC or Saskatchewan, say so in one sentence.
+All three are Alberta only. For BC or Saskatchewan, say so in one sentence.
 
 ## Scope
 
@@ -20,7 +21,7 @@ A type curve's peer group can be any mix of operator, formation, field, township
 - the years: spud years for the rate curve, the first vintage year for the by-vintage chart;
 - the fluid, unless step 3's default applies.
 
-If the scope or years are missing, or an operator name matches several companies, do not pick them yourself. Where the client has an `ask_user` tool, call it once with every missing piece (up to 4 questions), the recommended choice first and marked "(Recommended)", and stop; elsewhere ask the same questions in one short message. Ground the options in data: for an operator with no formation, offer its formations with the most horizontal wells (`search_wells` or a verified query); for years, offer the last five years, the last ten and all years. Skip the question when the user already said it, an earlier message settles it, or the user asked you to pick.
+If the scope or years are missing, or an operator name matches several companies, do not pick them yourself. Where the client has an `ask_user` tool, call it once with every missing piece (up to 4 questions), the recommended choice first and marked "(Recommended)", and stop; elsewhere ask the same questions in one short message. Ground the options in data: for an operator with no formation, offer its formations with the most horizontal wells (`execute_verified_query('operator_formation_mix', {operator})`); for years, offer the last five years, the last ten and all years. Skip the question when the user already said it, an earlier message settles it, or the user asked you to pick.
 
 ## Steps
 
