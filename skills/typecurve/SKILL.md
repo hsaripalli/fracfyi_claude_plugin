@@ -1,6 +1,6 @@
 ---
 name: typecurve
-description: Builds type curves for a formation, field, operator or one well's peers in two forms - a P10/P50/P90 rate curve by months on production, or, when the user asks by vintage, a stacked chart of production by the year wells started producing. Use for "Montney type curve", "/typecurve <formation or licence>", "CNRL Alderson type curve", "type curve by vintage", "Duvernay oil type curve 2022 wells", "what does a typical Cardium well make", "P50 12-month cumulative", "compare vintages".
+description: Builds type curves for a formation, field, operator, township area or one well's peers in two forms - a P10/P50/P90 rate curve by months on production, or, when the user asks by vintage, a stacked chart of production by the year wells started producing. Use for "Montney type curve", "/typecurve <formation or licence>", "CNRL Alderson type curve", "type curve by vintage", "Duvernay oil type curve 2022 wells", "what does a typical Cardium well make", "P50 12-month cumulative", "compare vintages".
 ---
 
 # Type curve
@@ -12,18 +12,28 @@ There are two answers. Pick one from the question:
 
 Both tools are Alberta only. For BC or Saskatchewan, say so in one sentence.
 
+## Scope
+
+A type curve's peer group can be any mix of operator, formation, field, township area (`area`: one township such as `042-03W5`, or a block such as `040-01W5:044-05W5`) and years, or one well's peers from a licence. Before calling either tool, check that the question fixes:
+
+- the scope: at least one of operator, formation, field or area (a licence fixes it);
+- the years: spud years for the rate curve, the first vintage year for the by-vintage chart;
+- the fluid, unless step 3's default applies.
+
+If the scope or years are missing, or an operator name matches several companies, do not pick them yourself. Where the client has an `ask_user` tool, call it once with every missing piece (up to 4 questions), the recommended choice first and marked "(Recommended)", and stop; elsewhere ask the same questions in one short message. Ground the options in data: for an operator with no formation, offer its formations with the most horizontal wells (`search_wells` or a verified query); for years, offer the last five years, the last ten and all years. Skip the question when the user already said it, an earlier message settles it, or the user asked you to pick.
+
 ## Steps
 
 1. Resolve names first: `resolve_entity(name, type="company")` for an operator ("CNRL" is "Canadian Natural Resources Limited(0HE9)") and `resolve_entity(name, type="formation")` when a formation name is unsure. Pass the field as the user wrote it; it is matched loosely.
 2. With a licence: call `lookup_well(licence)`. If not found, reply in one sentence and stop. Take the formation (drop a trailing FM, SD, MBR or GRP), peers spud within two years either side, completion type as the well (frac only if the well has a frac), and the fluid from the well's production (gas if gas e3m3 x 5.886 exceeds liquids m3 x 6.2898, else oil) unless the user named one.
 3. Fluid: use the one the user names. If none: by vintage, use boe; for the rate type curve, run it for oil and for gas and lead with the one with more wells, naming the other.
-4. Rate type curve: call `get_formation_type_curve(formation?, operator?, field?, fluid, year_from, year_to, frac_only, horizontal_only=true, max_mop=36, licence?)` once. At least one of formation, field and operator is needed. Years are spud years; with none given use the last five.
-5. By vintage: call `get_production_by_vintage(operator?, field?, formation?, fluid, start_year?, band_years=2, horizontal_only)` once. Default start is ten years back. Wells that started before `start_year` are one band. If the user asks for different bands or a start year, pass them.
+4. Rate type curve: call `get_formation_type_curve(formation?, operator?, field?, area?, fluid, year_from, year_to, frac_only, horizontal_only=true, max_mop=36, licence?)` once. At least one of formation, field, operator and area is needed. Years are spud years; if the user chose "you pick", use the last five.
+5. By vintage: call `get_production_by_vintage(operator?, field?, formation?, area?, fluid, start_year?, band_years=2, horizontal_only)` once. Default start is ten years back. Wells that started before `start_year` are one band. If the user asks for different bands or a start year, pass them.
 6. In frac.bot, the server draws the result itself: the type curve card for step 4, the stacked chart for step 5. Do not draw it again and do not copy its numbers into another chart. Elsewhere, draw it with the `charts` skill.
 
 ## Key figures
 
-Rate type curve: a compact table first - peer group (operator, field, formation, years, well count, fluid), then P10 / P50 / P90 at months 1, 3, 6, 12, 24 and 36 (rate per producing day) and the 12-month cumulative.
+Rate type curve: a compact table first - peer group (operator, field, formation, area, years, well count, fluid), then P10 / P50 / P90 at months 1, 3, 6, 12, 24 and 36 (rate per producing day) and the 12-month cumulative.
 
 By vintage: a table with one row per band - wells, peak (month and rate), latest rate and share of the latest total - then the total's peak and latest month.
 
