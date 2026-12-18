@@ -17,7 +17,7 @@ All three are Alberta only. For BC or Saskatchewan, say so in one sentence.
 
 A type curve's peer group can be any mix of operator, formation, field, township area (`area`: one township such as `042-03W5`, or a block such as `040-01W5:044-05W5`) and years, or one well's peers from a licence. Before calling either tool, check that the question fixes:
 
-- the scope: at least one of operator, formation, field or area (a licence fixes it);
+- the scope: at least one of operator, formation, field, area, pad or pool (a licence or a pad fixes it);
 - the years: spud years for the rate curve, the first vintage year for the by-vintage chart;
 - the fluid, unless step 3's default applies.
 
@@ -28,7 +28,8 @@ If the scope or years are missing, or an operator name matches several companies
 1. Resolve names first: `resolve_entity(name, type="company")` for an operator ("CNRL" is "Canadian Natural Resources Limited(0HE9)") and `resolve_entity(name, type="formation")` when a formation name is unsure. Pass the field as the user wrote it; it is matched loosely.
 2. With a licence: call `lookup_well(licence)`. If not found, reply in one sentence and stop. Take the formation (drop a trailing FM, SD, MBR or GRP), pass the licence alone so the peers are its offsets (its formation within 20 km, any year), completion type as the well (frac only if the well has a frac), and the fluid from the well's production (gas if gas e3m3 x 5.886 exceeds liquids m3 x 6.2898, else oil) unless the user named one.
 3. Fluid: use the one the user names. If none: by vintage, use boe; for the rate type curve, run it for oil and for gas and lead with the one with more wells, naming the other.
-4. Rate type curve: call `get_formation_type_curve(formation?, operator?, field?, area?, fluid, year_from, year_to, frac_only, horizontal_only=true, max_mop=36, licence?)` once. At least one of formation, field, operator and area is needed. Years are spud years; if the user chose "you pick", use the last five.
+4. Rate type curve: call `get_formation_type_curve(formation?, operator?, field?, area?, pad?, pool?, fluid, year_from, year_to, frac_only, horizontal_only=true, max_mop=36, licence?)` once. At least one of formation, field, operator, area, pad, pool and licence is needed. A licence or pad given alone goes in alone: the tool picks its offsets (its formation within 20 km; for a pad whose own wells have too little production) and says so in the result. Do not add a formation or field to it. Years are spud years; if the user chose "you pick", use the last five, but leave them out for a licence or pad alone.
+   Build one peer group. Do not run alternative peer groups (all fields, one field, another formation) unless the user asks; name a narrower one in a sentence if it matters.
 5. By vintage: call `get_production_by_vintage(operator?, field?, formation?, area?, fluid, start_year?, band_years=2, horizontal_only)` once. Default start is ten years back. Wells that started before `start_year` are one band. If the user asks for different bands or a start year, pass them.
 6. In frac.bot, the server draws the result itself: the type curve card for step 4, the stacked chart for step 5. Do not draw it again and do not copy its numbers into another chart. Elsewhere, draw it with the `charts` skill.
 
