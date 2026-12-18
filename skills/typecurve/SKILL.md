@@ -21,7 +21,7 @@ A type curve's peer group can be any mix of operator, formation, field, township
 - the years: spud years for the rate curve, the first vintage year for the by-vintage chart;
 - the fluid, unless step 3's default applies.
 
-If the scope or years are missing, or an operator name matches several companies, do not pick them yourself. Where the client has an `ask_user` tool, call it once with every missing piece (up to 4 questions), the recommended choice first and marked "(Recommended)", and stop; elsewhere ask the same questions in one short message. Ground the options in data: for an operator with no formation, offer its formations with the most horizontal wells (`execute_verified_query('operator_formation_mix', {operator})`); for years, offer the last five years, the last ten and all years. Skip the question when the user already said it, an earlier message settles it, or the user asked you to pick.
+If the scope or years are missing, or an operator name matches several companies, do not pick them yourself. Where the client has an `ask_user` tool, call it once with every missing piece (up to 4 questions), the recommended choice first and marked "(Recommended)", and stop; elsewhere ask the same questions in one short message. Ground the options in data: for an operator with no formation, offer its formations with the most horizontal wells (`execute_verified_query('operator_formation_mix', {operator})`); for years, offer the last five years, the last ten and all years. Skip the question only when this question says it, the user's answers to the questions you just asked give it, or the user asked you to pick. Earlier questions in the chat do not settle a new one.
 
 ## Steps
 
