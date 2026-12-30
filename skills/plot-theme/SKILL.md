@@ -15,7 +15,7 @@ Every plot uses the light theme. Do not produce dark variants.
 | text/axes  | `#1a1a1a` |
 | grid       | `#e5e5e5` |
 
-Series colors such as `#2563eb`, `#dc2626`, `#16a34a`, `#d97706`, `#7c3aed` keep strong contrast on white. Do not use pure white for series.
+Series colors, in this order: `#c4471d`, `#1f5fd1`, `#137a52`. These three stay apart for color-blind readers. Fluids have their own colors, and four or more series need more than color: see `charts`.
 
 ## Image output (matplotlib, plotly, PNG)
 

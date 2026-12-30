@@ -16,7 +16,7 @@ Always load and follow this skill alongside `plot-theme` whenever you create an 
 
 ## 2. Semantic Color Tokens (Light & Dark)
 
-Reuse these exact tokens across HTML artifacts, SVG diagrams, and plots—never invent one-off hex literals:
+Reuse these exact tokens across HTML artifacts and SVG diagrams—never invent one-off hex literals. Series colors in charts come from `charts`, not from this table:
 
 | Token            | Light Mode  | Dark Mode   | Usage                                      |
 | ---------------- | ----------- | ----------- | ------------------------------------------ |
@@ -26,10 +26,10 @@ Reuse these exact tokens across HTML artifacts, SVG diagrams, and plots—never 
 | `text-primary`   | `#1a1a1a`   | `#e8e8e8`   | Titles, primary values, axis labels        |
 | `text-secondary` | `#52525b`   | `#a1a1aa`   | Subtitles, column headers, axis ticks      |
 | `text-muted`     | `#71717a`   | `#71717a`   | Captions, units, secondary metadata        |
-| `accent-blue`    | `#2563eb`   | `#3b82f6`   | Primary series, active indicators          |
-| `accent-emerald` | `#16a34a`   | `#22c55e`   | Oil / positive delta / P10 series          |
+| `accent-blue`    | `#2563eb`   | `#3b82f6`   | Links, active indicators                   |
+| `accent-emerald` | `#16a34a`   | `#22c55e`   | Positive delta                             |
 | `accent-amber`   | `#d97706`   | `#f59e0b`   | Warning callouts, reporting-lag banners    |
-| `accent-red`     | `#dc2626`   | `#ef4444`   | Gas / negative delta / decline series      |
+| `accent-red`     | `#dc2626`   | `#ef4444`   | Negative delta, errors                     |
 
 ## 3. Typography & Hierarchy
 
