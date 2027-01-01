@@ -1,6 +1,6 @@
 ---
 name: python-analysis
-description: How to analyse frac.fyi data with a Python script - load saved tool results, check them, fit declines across many wells, draw charts and save files. Use when a question needs a calculation, a fit, a statistic, a custom chart or a file that no frac.fyi tool returns directly, or when the user asks for Python.
+description: How to analyse frac.fyi data with a Python script - load saved tool results, check them, fit declines across many wells, draw charts and save files. Use when a question needs a calculation, a fit, a statistic, a custom chart or a file that no frac.fyi tool returns directly, or when the user asks for Python on frac.fyi data.
 ---
 
 # Python analysis

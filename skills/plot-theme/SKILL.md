@@ -1,6 +1,6 @@
 ---
 name: plot-theme
-description: Use whenever you create a chart, plot, graph, or data visualization (matplotlib, plotly, d3, Recharts, HTML/SVG artifacts, PNG output). Plots use a light (white) theme only.
+description: The frac.fyi plot style. Use whenever you draw a chart, plot or graph of frac.fyi data yourself (matplotlib, plotly, d3, Recharts, HTML/SVG artifacts, PNG output). Plots use a light (white) theme only.
 ---
 
 # Plot Theme: light

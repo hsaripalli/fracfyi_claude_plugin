@@ -1,11 +1,11 @@
 ---
 name: ui-ux-design
-description: Mandatory design skill for all artifacts, dashboards, reports, HTML views, and data visualizations. Enforces editorial typography (Inter / SF Pro + tabular-nums), strict light/dark semantic tokens, KPI metric tiles, visible caveat callouts, and interactive HTML/SVG/Chart.js artifacts; static matplotlib plots follow the plot-style rule in `plot-theme`.
+description: The frac.fyi page design. Use for every artifact, dashboard, report or HTML view that shows frac.fyi data. Covers editorial typography (Inter / SF Pro + tabular-nums), strict light/dark semantic tokens, KPI metric tiles, visible caveat callouts, and interactive HTML/SVG/Chart.js artifacts; static matplotlib plots follow the plot-style rule in `plot-theme`.
 ---
 
 # UI/UX and Visual Design System
 
-Always load and follow this skill alongside `plot-theme` whenever you create an artifact, dashboard, visual report, or chart.
+Always load and follow this skill alongside `plot-theme` whenever you create an artifact, dashboard, visual report, or chart of frac.fyi data.
 
 ## 1. Artifact Format: Interactive HTML First
 

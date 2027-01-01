@@ -8,7 +8,7 @@ description: Builds type curves for a formation, field, operator, township area 
 There are three answers. Pick one from the question, and when it does not say which ("type curve by vintage" can mean the second or third), ask:
 
 - **Rate type curve** (for a plain "type curve"): P10/P50/P90 rate per producing day against months on production, from `get_formation_type_curve`.
-- **Rate type curves per vintage**: the user wants P10/P50/P90 curves compared across vintages, or a type curve in BOE. Answer with `execute_verified_query('vintage_type_curves', {fluid, operator?, formation?, field?, start_year?, band_years?})`, one curve per band of first-production years, on the same rules as `get_formation_type_curve`; add `vintage_ip_summary` (same filters) for IP90 and 12-month cumulative BOE by vintage. Draw the P50 per vintage with `render_echart` (lines, months on production on x).
+- **Rate type curves per vintage**: the user wants P10/P50/P90 curves compared across vintages, or a type curve in BOE. Answer with `execute_verified_query('vintage_type_curves', {fluid, operator?, formation?, field?, start_year?, band_years?})`, one curve per band of first-production years, on the same rules as `get_formation_type_curve`; add `vintage_ip_summary` (same filters) for IP90 and 12-month cumulative BOE by vintage. Draw the P50 per vintage with the `charts` skill (lines, months on production on x).
 - **By vintage**: the user says "by vintage", "by year", "vintage bands", "stacked", or "each band is the wells that started producing in those years". Answer with `get_production_by_vintage`: the group's production over calendar time, stacked in bands of wells by the year they first produced.
 
 All three are Alberta only. For BC or Saskatchewan, say so in one sentence.

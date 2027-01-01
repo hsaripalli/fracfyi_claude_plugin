@@ -25,10 +25,11 @@ Do not draw a pie, a donut, a gauge, a 3D chart or a chart with one bar.
 ## Pick the tool
 
 1. A tool that draws its own chart comes first: `run_dca` (decline curve), `get_formation_type_curve` (type curve card), `get_production_by_vintage` (stacked vintage chart), the map tools. In frac.bot the server draws these; never draw them again.
-2. Data still in the database: `plot_sql`. The query runs on the server and the rows go straight to the chart, so no number passes through you.
-3. A few numbers you already have (under about 30): `render_echart`.
+2. In frac.bot, data still in the database: `plot_sql`. The query runs on the server and the rows go straight to the chart, so no number passes through you.
+3. In frac.bot, a few numbers you already have (under about 30): `render_echart`.
+4. Elsewhere, in this order: the client's own chart tool, a Python script that loads the tool result (`python-analysis`, `plot-theme`), or an HTML page (`report-artifact`).
 
-Never type a long series of numbers into a chart by hand. If a chart needs more than about 30 values, use `plot_sql`.
+Never type a long series of numbers into a chart by hand. If a chart needs more than about 30 values, use `plot_sql` in frac.bot; elsewhere, get the rows with one tool call, grouped to what the chart shows, and load them in the code.
 
 ## Build it right
 
@@ -56,7 +57,7 @@ The app and the frac.bot files set the colors. Set them yourself only when you w
 
 ## Check before answering
 
-Every chart tool returns `chart_check`: for each series its points, first, last, max and min, and for a stack its largest and last total. Before writing the answer:
+In frac.bot every chart tool returns `chart_check`: for each series its points, first, last, max and min, and for a stack its largest and last total. Elsewhere, work out the same figures from the rows you plotted. Before writing the answer:
 
 1. Each series has the number of points you expect (months in the range, wells in the group). A series with far fewer points is missing data or was cut.
 2. The numbers you quote (peaks, latest values, totals) match `chart_check`. Quote them from there, not from memory.

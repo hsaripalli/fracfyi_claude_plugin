@@ -1,11 +1,11 @@
 ---
 name: word-report
-description: Builds a Word document (.docx) report from analysis results, with a title, summary, charts, tables and notes in the frac.fyi style. Use when the user asks for a Word report, a Word document, a .docx, or a report they can edit, print or send.
+description: Builds a Word document (.docx) report from frac.fyi results, with a title, summary, charts, tables and notes in the frac.fyi style. Use when the user asks for a Word report, a Word document, a .docx, or a report they can edit, print or send.
 ---
 
 # Word report
 
-Use `scripts/report.py` in this folder. It sets the fonts, colours, tables and page numbers, so reports look alike. Read the file, put its code at the top of your script, then build the document with its functions. Do not restyle it.
+Use `scripts/report.py` in this folder. It sets the fonts, colours, tables and page numbers, so reports look alike. Read the file, put its code at the top of your script, then build the document with its functions. Do not restyle it. The paths below are frac.bot's; elsewhere, use the folder your client gives for files.
 
 ```python
 doc = new_report("Pad 05-18-042-03W5", "Decline review of 6 wells, data to October 2026")

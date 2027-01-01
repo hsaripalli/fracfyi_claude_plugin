@@ -1,6 +1,6 @@
 ---
 name: excel-workbook
-description: Builds an Excel workbook (.xlsx) from frac.fyi data with typed numbers, live formulas, frozen headers and units. Use when the user asks for Excel, a spreadsheet, an .xlsx, a CSV they will work with, or the data behind an answer.
+description: Builds an Excel workbook (.xlsx) from frac.fyi data with typed numbers, live formulas, frozen headers and units. Use when the user asks for frac.fyi data in Excel, a spreadsheet, an .xlsx or a CSV they will work with, or for the data behind an answer.
 ---
 
 # Excel workbook

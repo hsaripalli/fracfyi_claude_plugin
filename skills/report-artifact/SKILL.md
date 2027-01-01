@@ -1,6 +1,6 @@
 ---
 name: report-artifact
-description: The single house template for every frac.bot HTML report or dashboard artifact (market pulse, well report, pad report, decline curve, type curve, licence transfers). Use whenever you build an interactive .html artifact so all reports share one layout, one chart style, and light/dark themes.
+description: The single house template for every HTML report or dashboard artifact built from frac.fyi data (market pulse, well report, pad report, decline curve, type curve, licence transfers). Use whenever you build an interactive .html artifact from frac.fyi data so all reports share one layout, one chart style, and light/dark themes.
 ---
 
 # Report artifact
@@ -28,7 +28,7 @@ Use only the helper in the template: `FracChart.line`, `FracChart.bar`, `FracCha
 The template follows `prefers-color-scheme` and honours `data-theme="light|dark"` on `<html>`. Do not add a theme toggle.
 
 ## After building
-Save as `<subject>-<report>.html` in the workspace, state the path in your reply, and add the export follow-ups (the web UI adds PDF / PPTX / XLSX buttons itself when it sees a report, so do not write those into `<followups>`).
+Save as `<subject>-<report>.html` in the workspace, and state the path in your reply. In frac.bot, add the export follow-ups (the web UI adds PDF / PPTX / XLSX buttons itself when it sees a report, so do not write those into `<followups>`).
 
 ## One deliverable, no leftovers
 - Produce exactly ONE `.html` file per report. Light and dark are handled inside that file, so never write a separate dark copy (`*_dark.html`, `dark.html`).
